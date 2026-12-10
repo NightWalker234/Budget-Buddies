@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pocketful is a friendly savings tracker that helps your goal grow." />
+    <title>Pocketful — Grow your goal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Pocketful home">
+          <span class="brand-mark" title="Ankh — life and renewal">☥</span>
+          <span>Pocketful</span>
+        </a>
+        <div class="topbar-actions">
+          <button class="icon-button" id="settingsButton" type="button" title="Settings" aria-label="Open settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8 3.5-1.8-.7a6.7 6.7 0 0 0-.5-1.2l.8-1.8-1.8-1.8-1.8.8a6.7 6.7 0 0 0-1.2-.5L13 5h-2l-.7 1.8a6.7 6.7 0 0 0-1.2.5l-1.8-.8-1.8 1.8.8 1.8a6.7 6.7 0 0 0-.5 1.2L4 12v2l1.8.7c.1.4.3.8.5 1.2l-.8 1.8 1.8 1.8 1.8-.8c.4.2.8.4 1.2.5L11 21h2l.7-1.8c.4-.1.8-.3 1.2-.5l1.8.8 1.8-1.8-.8-1.8c.2-.4.4-.8.5-1.2L20 14v-2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+        </div>
+      </header>
+
+      <main id="top" class="page-content">
+        <section id="welcomeView" class="welcome-view" aria-labelledby="welcomeTitle">
+          <div class="welcome-copy">
+            <p class="eyebrow">A small ritual for big wishes</p>
+            <h1 id="welcomeTitle">Raise a dream.<br /><em>Watch it grow.</em></h1>
+            <p class="welcome-lede">Choose a creature, name what you’re saving for, and turn each little deposit into a visible milestone.</p>
+            <button id="startButton" class="primary-button button-large" type="button">Begin my journey <span>→</span></button>
+            <div class="trust-row"><span>●</span> No sign-up · stays on your device</div>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="spark spark-a">✦</div><div class="spark spark-b">✦</div><div class="spark spark-c">✦</div>
+            <div class="welcome-animals" aria-label="The creatures you can raise"><span data-buddy="fox"></span><span data-buddy="dragon"></span><span data-buddy="cat"></span><span data-buddy="owl"></span><span data-buddy="panda"></span><span data-buddy="turtle"></span><span data-buddy="unicorn"></span><span data-buddy="shark"></span></div>
+            <div class="art-ground"></div>
+            <div class="art-caption"><span class="caption-dot"></span> Your next chapter starts here</div>
+          </div>
+        </section>
+
+        <section id="setupView" class="setup-view hidden" aria-labelledby="setupTitle">
+          <div class="setup-head"><span class="step-label">STEP <b id="stepNumber">1</b> OF 2</span><div class="step-progress"><span id="stepProgress"></span></div></div>
+          <div class="setup-card">
+            <div class="setup-intro" id="setupIntro"></div>
+            <form id="setupForm" novalidate>
+              <div id="setupStepOne" class="setup-step">
+                <label for="userName">What should we call you?</label>
+                <input id="userName" name="userName" type="text" placeholder="e.g. your name" maxlength="24" required />
+                <p class="input-hint">Your name will make your garden feel like yours.</p>
+                <label for="goalName">What are you saving for?</label>
+                <input id="goalName" name="goalName" type="text" placeholder="e.g. Pokémon booster box" maxlength="42" required />
+                <p class="input-hint">A name makes your goal easier to cheer for.</p>
+                <div class="field-grid">
+                  <div><label for="targetAmount">How much will it cost?</label><div class="money-input"><span>$</span><input id="targetAmount" name="targetAmount" type="number" min="1" max="100000" step="0.01" placeholder="e.g. 60" required /></div></div>
+                  <div><label for="deadline">When do you want it?</label><input id="deadline" name="deadline" type="date" required /></div>
+                </div>
+                <button class="primary-button" id="nextStepButton" type="button">Choose my buddy <span>→</span></button>
+              </div>
+              <div id="setupStepTwo" class="setup-step hidden">
+                <label>Pick a buddy to grow with you</label>
+                <p class="input-hint">They all start small. Your care makes them flourish.</p>
+                <div class="buddy-options" role="radiogroup" aria-label="Choose a savings buddy">
+                  <label class="buddy-option"><input type="radio" name="buddy" value="fox" /><span class="buddy-image" data-buddy="fox" aria-hidden="true"></span><span><b>Sunny fox</b><small>curious & bright</small></span><span class="check">✓</span></label>
+                  <label class="buddy-option"><input type="radio" name="buddy" value="dragon" /><span class="buddy-image" data-buddy="dragon" aria-hidden="true"></span><span><b>Comet dragon</b><small>bold & legendary</small></span><span class="check">✓</span></label>
+                  <label class="buddy-option"><input type="radio" name="buddy" value="cat" /><span class="buddy-image" data-buddy="cat" aria-hidden="true"></span><span><b>Mochi cat</b><small>soft & steady</small></span><span class="check">✓</span></label>
+                  <label class="buddy-option"><input type="radio" name="buddy" value="owl" /><span class="buddy-image" data-buddy="owl" aria-hidden="true"></span><span><b>Moon owl</b><small>wise & watchful</small></span><span class="check">✓</span></label>
+                  <label class="buddy-option"><input type="radio" name="buddy" value="panda" /><span class="buddy-image" data-buddy="panda" aria-hidden="true"></span><span><b>Biscuit panda</b><small>calm & cozy</small></span><span class="check">✓</span></label>
+                  <label class="buddy-option"><input type="radio" name="buddy" value="turtle" /><span class="buddy-image" data-buddy="turtle" aria-hidden="true"></span><span><b>Ripple turtle</b><small>patient & steady</small></span><span class="check">✓</span></label>
+                  <label class="buddy-option"><input type="radio" name="buddy" value="unicorn" /><span class="buddy-image" data-buddy="unicorn" aria-hidden="true"></span><span><b>Star unicorn</b><small>dreamy & bright</small></span><span class="check">✓</span></label>
+                  <label class="buddy-option"><input type="radio" name="buddy" value="shark" /><span class="buddy-image" data-buddy="shark" aria-hidden="true"></span><span><b>Blue shark</b><small>brave & bold</small></span><span class="check">✓</span></label>
+                </div>
+                <button class="primary-button" type="submit">Hatch my buddy <span>✦</span></button>
+                <button class="text-button" id="backStepButton" type="button">← Back to goal</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="dashboardView" class="dashboard-view hidden" aria-labelledby="dashboardTitle">
+          <div class="dashboard-heading"><div><p class="eyebrow">Your little corner of progress</p><h1 id="dashboardTitle">Good to see you, <span id="buddyGreeting">friend</span>.</h1></div><button class="outline-button" id="editGoalButton" type="button">Edit goal</button></div>
+          <div class="dashboard-grid">
+            <article class="growth-card card">
+              <div class="card-topline"><div><span class="soft-label">GROWTH GARDEN</span><h2 id="growthTitle">Your buddy is sprouting</h2></div><span class="stage-pill" id="stagePill">New hatchling</span></div>
+              <div class="pet-scene"><div class="pet-glow"></div><div class="pet" id="petVisual" aria-label="Your growing savings buddy"></div><div class="pet-shadow"></div><div class="scene-spark spark-one">✦</div><div class="scene-spark spark-two">✦</div><div class="scene-spark spark-three">✦</div></div>
+              <div class="growth-footer"><div><strong id="growthPercent">0%</strong><span>of the way there</span></div><div class="mini-goal"><span id="savedAmount">$0</span><span> / <span id="targetDisplay">$60</span></span></div></div>
+              <div class="progress-track" aria-label="Savings progress"><span id="progressBar"></span></div>
+              <p class="encouragement" id="encouragement">Every little bit gives your buddy a little more sparkle.</p>
+            </article>
+
+            <aside class="side-stack">
+              <article class="goal-card card"><div class="card-topline"><span class="soft-label">YOUR WISH</span><button class="goal-edit-button" id="goalMenuButton" type="button" aria-label="Edit goal details">Edit</button></div><h2 id="goalTitle">Pokémon booster box</h2><div class="deadline-row"><span class="calendar-icon">◷</span><span id="deadlineText">Due in 24 days</span></div><div class="goal-stats"><div><span class="stat-label">Saved</span><strong id="savedStat">$0</strong></div><div><span class="stat-label">To go</span><strong id="remainingStat">$60</strong></div></div></article>
+              <article class="action-card card"><span class="soft-label">ADD A LITTLE</span><h2>Keep the magic going</h2><div class="action-buttons"><button class="action-button income" id="addMoneyButton" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Add money</b><small>Chores, gifts, wins</small></span></button><button class="action-button expense" id="spendMoneyButton" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Log spending</b><small>Keep it honest</small></span></button></div></article>
+            </aside>
+          </div>
+
+          <section class="history-section"><div class="section-heading"><div><p class="eyebrow">Your trail of wins</p><h2>Recent activity</h2></div><span id="activityCount" class="activity-count">0 entries</span></div><div id="emptyHistory" class="empty-history"><div class="empty-icon">✦</div><h3>Your story starts with one small step.</h3><p>Add money when it comes in, or log spending to see the whole picture.</p></div><div id="historyList" class="history-list"></div></section>
+        </section>
+      </main>
+
+      <footer class="footer"><span>Made for small steps & big dreams.</span><div class="footer-actions"><button class="footer-button" id="resetButton" type="button">Reset garden</button><span>✦</span></div></footer>
+    </div>
+
+    <div id="transactionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="transactionTitle">
+      <div class="modal-card"><button class="modal-close" id="closeModalButton" type="button" aria-label="Close">×</button><span class="modal-icon" id="modalIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><p class="eyebrow" id="modalEyebrow">A little win</p><h2 id="transactionTitle">Add money</h2><p id="transactionCopy">Give your buddy something to celebrate.</p><form id="transactionForm"><label for="transactionName">What was it?</label><input id="transactionName" type="text" placeholder="Chores this week" maxlength="40" required /><label for="transactionAmount">How much?</label><div class="money-input"><span>$</span><input id="transactionAmount" type="number" min="0.01" max="100000" step="0.01" placeholder="10" required /></div><button class="primary-button" id="transactionSubmit" type="submit">Add to my garden <span>✦</span></button></form></div>
+    </div>
+
+    <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-card settings-card"><button class="modal-close" id="closeSettingsButton" type="button" aria-label="Close settings">×</button><span class="modal-icon settings-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8 3.5-1.8-.7a6.7 6.7 0 0 0-.5-1.2l.8-1.8-1.8-1.8-1.8.8a6.7 6.7 0 0 0-1.2-.5L13 5h-2l-.7 1.8a6.7 6.7 0 0 0-1.2.5l-1.8-.8-1.8 1.8.8 1.8a6.7 6.7 0 0 0-.5 1.2L4 12v2l1.8.7c.1.4.3.8.5 1.2l-.8 1.8 1.8 1.8 1.8-.8c.4.2.8.4 1.2.5L11 21h2l.7-1.8c.4-.1.8-.3 1.2-.5l1.8.8 1.8-1.8-.8-1.8c.2-.4.4-.8.5-1.2L20 14v-2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><p class="eyebrow">Your pocketful</p><h2 id="settingsTitle">Make it yours</h2><p>Shape the little details so Pocketful feels like your space.</p><div class="settings-group"><div class="settings-row"><div><b>Buddy nickname</b><small>Give your buddy a name that feels like yours.</small></div><input class="settings-text-input" id="nicknameSetting" type="text" maxlength="18" placeholder="e.g. Comet" /></div><div class="settings-row"><div><b>Weekly chore amount</b><small>Pre-fills your next add-money entry.</small></div><div class="settings-money-input"><span>$</span><input id="weeklyAmountSetting" type="number" min="0" max="10000" step="0.01" placeholder="10" /></div></div><div class="settings-row"><div><b>Garden mood</b><small>Choose the color energy for your progress.</small></div><select id="themeSetting"><option value="mint">Meadow mint</option><option value="sunset">Sunset peach</option><option value="berry">Berry night</option></select></div><div class="settings-row"><div><b>Goal check-ins</b><small>How often should Pocketful nudge you?</small></div><select id="checkinSetting"><option value="weekly">Once a week</option><option value="often">After every entry</option><option value="never">Never</option></select></div><label class="toggle-row"><span><b>Buddy sparkles</b><small>Keep the little celebration stars on.</small></span><input id="sparkleSetting" type="checkbox" checked /><span class="toggle-ui"></span></label><label class="toggle-row"><span><b>Reduced motion</b><small>Calmer transitions and animations.</small></span><input id="motionSetting" type="checkbox" /><span class="toggle-ui"></span></label></div><div class="settings-note"><span>▣</span><div><b>Saved on this device</b><small>Your goals and activity never leave this browser.</small></div></div><button class="primary-button" id="saveSettingsButton" type="button">Save my setup <span>✓</span></button><button class="text-button" id="settingsEditGoalButton" type="button">Edit savings goal →</button></div>
+    </div>
+
+    <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetTitle"><div class="modal-card warning-card"><button class="modal-close" id="closeResetButton" type="button" aria-label="Close reset warning">×</button><span class="modal-icon warning-icon">!</span><p class="eyebrow">Protect your progress</p><h2 id="resetTitle">Your buddy will start over.</h2><p>This clears your goal, money history, and every bit of growth. Your buddy will return to a fresh egg.</p><div class="warning-actions"><button class="outline-button" id="keepBuddyButton" type="button">Keep my buddy</button><button class="danger-button" id="confirmResetButton" type="button">Reset garden</button></div></div></div>
+    <div id="lossModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lossTitle"><div class="modal-card warning-card"><button class="modal-close" id="closeLossButton" type="button" aria-label="Close progress warning">×</button><span class="modal-icon warning-icon">!</span><p class="eyebrow">A gentle heads-up</p><h2 id="lossTitle">This will make your buddy shrink.</h2><p id="lossCopy">Spending lowers the balance your buddy has grown from. You can still log it honestly.</p><div class="warning-actions"><button class="outline-button" id="cancelLossButton" type="button">Keep my progress</button><button class="danger-button" id="confirmLossButton" type="button">Log spending</button></div></div></div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
