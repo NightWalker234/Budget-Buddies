@@ -1,5 +1,16 @@
 # Change log
 
+## 2026-12-17 — Unified ink buddy style
+
+- Restyled the non-unicorn buddies as transparent monochrome ink drawings with cream paper fills, dark contour lines, and sketch details to match the Star unicorn artwork.
+- Applied the same full-body treatment in both the buddy chooser and the growing garden.
+
+## 2026-12-17 — Buddy art visibility repair
+
+- Rebuilt the non-unicorn buddy illustrations with dependable inline SVG shapes and solid color fills.
+- Restored visible artwork for fox, dragon, cat, owl, panda, turtle, and shark in the chooser and after hatching.
+- Kept the unicorn as the transparent full-body Wikimedia illustration.
+
 ## 2026-12-10 — Client-facing cleanup and transparent buddy art
 
 - Kept onboarding copy visitor-facing and removed the client-specific name from the visible setup experience.
